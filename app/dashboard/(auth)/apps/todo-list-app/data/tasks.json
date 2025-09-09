@@ -1,0 +1,214 @@
+[
+  {
+    "id": "1",
+    "title": "Fix damaged drywall in unit 12A",
+    "description": "Multiple holes and cracks found during inspection. Requires patching and repainting.",
+    "assignedTo": ["Mike Torres", "Steve Wilson"],
+    "comments": [
+      {
+        "id": "c1",
+        "text": "Photos attached showing the extent of damage",
+        "createdAt": "2024-01-15T00:00:00.000Z"
+      }
+    ],
+    "status": "pending",
+    "priority": "high",
+    "createdAt": "2024-01-15T00:00:00.000Z",
+    "dueDate": "2024-01-25T00:00:00.000Z",
+    "reminderDate": "2024-01-23T00:00:00.000Z",
+    "subTasks": [
+      { "id": "st1", "title": "Remove damaged drywall", "completed": false },
+      { "id": "st2", "title": "Install new drywall", "completed": false },
+      { "id": "st3", "title": "Prime and paint", "completed": false }
+    ],
+    "starred": false,
+    "projectId": "proj-001",
+    "projectName": "Downtown Residential Tower",
+    "location": "Unit 12A - Living Room",
+    "trade": "Drywall",
+    "deficiencyType": "quality"
+  },
+  {
+    "id": "2",
+    "title": "Install missing handrail on stairwell B",
+    "description": "Code compliance issue - handrail missing on floors 15-20",
+    "assignedTo": ["Carlos Rodriguez"],
+    "comments": [
+      {
+        "id": "c2",
+        "text": "Inspector flagged this as critical safety violation",
+        "createdAt": "2024-01-18T00:00:00.000Z"
+      }
+    ],
+    "status": "in-progress",
+    "priority": "high",
+    "createdAt": "2024-01-18T00:00:00.000Z",
+    "dueDate": "2024-01-22T00:00:00.000Z",
+    "reminderDate": "2024-01-21T00:00:00.000Z",
+    "subTasks": [
+      { "id": "st4", "title": "Measure handrail lengths", "completed": true },
+      { "id": "st5", "title": "Order materials", "completed": true },
+      { "id": "st6", "title": "Install handrails", "completed": false }
+    ],
+    "starred": true,
+    "projectId": "proj-001",
+    "projectName": "Downtown Residential Tower",
+    "location": "Stairwell B - Floors 15-20",
+    "trade": "Millwork",
+    "deficiencyType": "safety"
+  },
+  {
+    "id": "3",
+    "title": "Replace cracked floor tiles in lobby",
+    "description": "Several tiles are cracked and pose trip hazard",
+    "assignedTo": ["James Park", "Lisa Chen"],
+    "comments": [],
+    "status": "pending",
+    "priority": "medium",
+    "createdAt": "2024-01-20T00:00:00.000Z",
+    "dueDate": "2024-02-05T00:00:00.000Z",
+    "subTasks": [
+      { "id": "st7", "title": "Remove damaged tiles", "completed": false },
+      { "id": "st8", "title": "Clean substrate", "completed": false },
+      { "id": "st9", "title": "Install new tiles", "completed": false }
+    ],
+    "starred": false,
+    "projectId": "proj-001",
+    "projectName": "Downtown Residential Tower",
+    "location": "Main Lobby",
+    "trade": "Flooring",
+    "deficiencyType": "damage"
+  },
+  {
+    "id": "4",
+    "title": "Touch up paint in conference room A",
+    "description": "Scuff marks and scratches on walls from furniture installation",
+    "assignedTo": ["David Martinez"],
+    "comments": [],
+    "status": "completed",
+    "priority": "low",
+    "createdAt": "2024-01-12T00:00:00.000Z",
+    "dueDate": "2024-01-30T00:00:00.000Z",
+    "subTasks": [
+      { "id": "st10", "title": "Clean walls", "completed": true },
+      { "id": "st11", "title": "Prime damaged areas", "completed": true },
+      { "id": "st12", "title": "Apply finish coat", "completed": true }
+    ],
+    "starred": false,
+    "projectId": "proj-002",
+    "projectName": "Corporate Office Build-Out",
+    "location": "Conference Room A",
+    "trade": "Painting",
+    "deficiencyType": "quality"
+  },
+  {
+    "id": "5",
+    "title": "Install outlet covers in kitchen",
+    "description": "All electrical outlet covers missing in unit kitchen areas",
+    "assignedTo": ["Robert Kim", "Tony Alvarez"],
+    "comments": [
+      {
+        "id": "c3",
+        "text": "White covers needed to match existing fixtures",
+        "createdAt": "2024-01-22T00:00:00.000Z"
+      }
+    ],
+    "status": "in-progress",
+    "priority": "medium",
+    "createdAt": "2024-01-22T00:00:00.000Z",
+    "dueDate": "2024-01-28T00:00:00.000Z",
+    "subTasks": [
+      { "id": "st13", "title": "Count missing covers", "completed": true },
+      { "id": "st14", "title": "Purchase covers", "completed": false },
+      { "id": "st15", "title": "Install all covers", "completed": false }
+    ],
+    "starred": false,
+    "projectId": "proj-001",
+    "projectName": "Downtown Residential Tower",
+    "location": "Units 8A-12A - Kitchens",
+    "trade": "Electrical",
+    "deficiencyType": "incomplete"
+  },
+  {
+    "id": "6",
+    "title": "Repair water damage in restroom ceiling",
+    "description": "Leak from unit above caused water staining and soft drywall",
+    "assignedTo": ["Paul Thompson", "Mike Torres"],
+    "comments": [
+      {
+        "id": "c4",
+        "text": "Leak has been stopped, now need to repair damage",
+        "createdAt": "2024-01-25T00:00:00.000Z"
+      }
+    ],
+    "status": "pending",
+    "priority": "high",
+    "createdAt": "2024-01-24T00:00:00.000Z",
+    "dueDate": "2024-01-31T00:00:00.000Z",
+    "reminderDate": "2024-01-30T00:00:00.000Z",
+    "subTasks": [
+      { "id": "st16", "title": "Remove damaged drywall", "completed": false },
+      { "id": "st17", "title": "Dry area completely", "completed": false },
+      { "id": "st18", "title": "Install new drywall", "completed": false },
+      { "id": "st19", "title": "Prime and paint", "completed": false }
+    ],
+    "starred": true,
+    "projectId": "proj-002",
+    "projectName": "Corporate Office Build-Out",
+    "location": "Executive Restroom",
+    "trade": "Drywall",
+    "deficiencyType": "damage"
+  },
+  {
+    "id": "7",
+    "title": "Adjust door alignment in main entrance",
+    "description": "Door is not closing properly, gaps visible around frame",
+    "assignedTo": ["Kevin Anderson"],
+    "comments": [],
+    "status": "pending",
+    "priority": "medium",
+    "createdAt": "2024-01-26T00:00:00.000Z",
+    "dueDate": "2024-02-02T00:00:00.000Z",
+    "subTasks": [
+      { "id": "st20", "title": "Check hinge alignment", "completed": false },
+      { "id": "st21", "title": "Adjust door frame", "completed": false },
+      { "id": "st22", "title": "Test door operation", "completed": false }
+    ],
+    "starred": false,
+    "projectId": "proj-002",
+    "projectName": "Corporate Office Build-Out",
+    "location": "Main Entrance",
+    "trade": "Millwork",
+    "deficiencyType": "quality"
+  },
+  {
+    "id": "8",
+    "title": "Clean construction debris from HVAC vents",
+    "description": "Dust and debris visible in air vents throughout building",
+    "assignedTo": ["Sam Johnson", "Alex Rivera"],
+    "comments": [
+      {
+        "id": "c5",
+        "text": "Need to coordinate with HVAC team for system shutdown",
+        "createdAt": "2024-01-28T00:00:00.000Z"
+      }
+    ],
+    "status": "pending",
+    "priority": "low",
+    "createdAt": "2024-01-28T00:00:00.000Z",
+    "dueDate": "2024-02-10T00:00:00.000Z",
+    "subTasks": [
+      { "id": "st23", "title": "Coordinate HVAC shutdown", "completed": false },
+      { "id": "st24", "title": "Remove vent covers", "completed": false },
+      { "id": "st25", "title": "Clean ducts and vents", "completed": false },
+      { "id": "st26", "title": "Replace filters", "completed": false },
+      { "id": "st27", "title": "Reinstall covers", "completed": false }
+    ],
+    "starred": false,
+    "projectId": "proj-003",
+    "projectName": "Westside Shopping Center",
+    "location": "All Retail Units",
+    "trade": "HVAC",
+    "deficiencyType": "quality"
+  }
+]

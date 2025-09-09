@@ -1,0 +1,14 @@
+This is a construction management dashboard application built with Next.js and shadcn/ui.
+
+Key project details:
+- Converting from generic dashboard template to construction-specific app
+- Located at: C:\Users\KeremSalihColakFormu\OneDrive - Formula International\Masaüstü\UI\shadcn-ui-kit-dashboard
+- Using TypeScript, React, Next.js App Router
+- shadcn/ui component library for UI components
+
+Project structure:
+- app/ - Next.js app router pages
+- components/ - Reusable UI components  
+- contexts/ - React context providers
+- hooks/ - Custom React hooks
+- lib/ - Utility functions and configurations

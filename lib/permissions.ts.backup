@@ -1,0 +1,468 @@
+// Bitwise permission system for role-based access control
+// Each permission is represented by a unique bit position
+
+export enum Permission {
+  // Dashboard permissions (0-9)
+  VIEW_DASHBOARD = 1 << 0,           // 1
+  VIEW_FINANCIAL_DATA = 1 << 1,      // 2
+  EDIT_DASHBOARD_CARDS = 1 << 2,     // 4
+  
+  // Project Management (10-19)
+  VIEW_PROJECTS = 1 << 10,           // 1024
+  CREATE_PROJECTS = 1 << 11,         // 2048
+  EDIT_PROJECTS = 1 << 12,           // 4096
+  DELETE_PROJECTS = 1 << 13,         // 8192
+  VIEW_PROJECT_SCOPE = 1 << 14,      // 16384
+  EDIT_PROJECT_SCOPE = 1 << 15,      // 32768
+  
+  // Change Orders (20-24)
+  VIEW_CHANGE_ORDERS = 1 << 20,      // 1048576
+  CREATE_CHANGE_ORDERS = 1 << 21,    // 2097152
+  APPROVE_CHANGE_ORDERS = 1 << 22,   // 4194304
+  
+  // RFIs (25-27)
+  VIEW_RFIS = 1 << 25,               // 33554432
+  CREATE_RFIS = 1 << 26,             // 67108864
+  RESPOND_TO_RFIS = 1 << 27,         // 134217728
+  
+  // Punch List (28-30)
+  VIEW_PUNCH_LIST = 1 << 28,         // 268435456
+  CREATE_PUNCH_ITEMS = 1 << 29,      // 536870912
+  COMPLETE_PUNCH_ITEMS = 1 << 30,    // 1073741824
+  
+  // Shop Drawings (31-33)
+  VIEW_SHOP_DRAWINGS = 1 << 31,      // 2147483648
+  UPLOAD_SHOP_DRAWINGS = 1 << 32,    // 4294967296
+  REVIEW_SHOP_DRAWINGS = 1 << 33,    // 8589934592
+  
+  // Material Management (34-36)
+  VIEW_MATERIALS = 1 << 34,          // 17179869184
+  APPROVE_MATERIALS = 1 << 35,       // 34359738368
+  MANAGE_INVENTORY = 1 << 36,        // 68719476736
+  
+  // Subcontractor Management (37-39)
+  VIEW_SUBCONTRACTORS = 1 << 37,     // 137438953472
+  MANAGE_SUBCONTRACTORS = 1 << 38,   // 274877906944
+  RATE_SUBCONTRACTORS = 1 << 39,     // 549755813888
+  
+  // Daily Reports (40-42)
+  VIEW_DAILY_REPORTS = 1 << 40,      // 1099511627776
+  CREATE_DAILY_REPORTS = 1 << 41,    // 2199023255552
+  APPROVE_DAILY_REPORTS = 1 << 42,   // 4398046511104
+  
+  // Task Management (43-45)
+  VIEW_TASKS = 1 << 43,              // 8796093022208
+  CREATE_TASKS = 1 << 44,            // 17592186044416
+  ASSIGN_TASKS = 1 << 45,            // 35184372088832
+  
+  // User Management (46-49)
+  VIEW_USERS = 1 << 46,              // 70368744177664
+  CREATE_USERS = 1 << 47,            // 140737488355328
+  EDIT_USERS = 1 << 48,              // 281474976710656
+  DELETE_USERS = 1 << 49,            // 562949953421312
+  
+  // System Administration (50-53)
+  VIEW_SYSTEM_LOGS = 1 << 50,        // 1125899906842624
+  MANAGE_SETTINGS = 1 << 51,         // 2251799813685248
+  BACKUP_RESTORE = 1 << 52,          // 4503599627370496
+  SUPER_ADMIN = 1 << 53,             // 9007199254740992
+}
+
+// Role definitions with combined permissions
+export const ROLE_PERMISSIONS = {
+  // Field Worker - Basic access to view and update assigned tasks
+  FIELD_WORKER: 
+    Permission.VIEW_DASHBOARD |
+    Permission.VIEW_PROJECTS |
+    Permission.VIEW_TASKS |
+    Permission.CREATE_DAILY_REPORTS |
+    Permission.VIEW_DAILY_REPORTS |
+    Permission.VIEW_PUNCH_LIST |
+    Permission.CREATE_PUNCH_ITEMS |
+    Permission.COMPLETE_PUNCH_ITEMS |
+    Permission.VIEW_MATERIALS,
+
+  // Foreman - Supervises field work and manages daily operations
+  FOREMAN: 
+    Permission.VIEW_DASHBOARD |
+    Permission.VIEW_PROJECTS |
+    Permission.VIEW_PROJECT_SCOPE |
+    Permission.VIEW_TASKS |
+    Permission.CREATE_TASKS |
+    Permission.ASSIGN_TASKS |
+    Permission.CREATE_DAILY_REPORTS |
+    Permission.VIEW_DAILY_REPORTS |
+    Permission.VIEW_PUNCH_LIST |
+    Permission.CREATE_PUNCH_ITEMS |
+    Permission.COMPLETE_PUNCH_ITEMS |
+    Permission.VIEW_MATERIALS |
+    Permission.VIEW_SUBCONTRACTORS |
+    Permission.RATE_SUBCONTRACTORS,
+
+  // Project Manager - Full project oversight and coordination
+  PROJECT_MANAGER: 
+    Permission.VIEW_DASHBOARD |
+    Permission.VIEW_FINANCIAL_DATA |
+    Permission.VIEW_PROJECTS |
+    Permission.EDIT_PROJECTS |
+    Permission.VIEW_PROJECT_SCOPE |
+    Permission.EDIT_PROJECT_SCOPE |
+    Permission.VIEW_CHANGE_ORDERS |
+    Permission.CREATE_CHANGE_ORDERS |
+    Permission.VIEW_RFIS |
+    Permission.CREATE_RFIS |
+    Permission.RESPOND_TO_RFIS |
+    Permission.VIEW_PUNCH_LIST |
+    Permission.CREATE_PUNCH_ITEMS |
+    Permission.COMPLETE_PUNCH_ITEMS |
+    Permission.VIEW_SHOP_DRAWINGS |
+    Permission.REVIEW_SHOP_DRAWINGS |
+    Permission.VIEW_MATERIALS |
+    Permission.APPROVE_MATERIALS |
+    Permission.VIEW_SUBCONTRACTORS |
+    Permission.MANAGE_SUBCONTRACTORS |
+    Permission.RATE_SUBCONTRACTORS |
+    Permission.VIEW_DAILY_REPORTS |
+    Permission.APPROVE_DAILY_REPORTS |
+    Permission.VIEW_TASKS |
+    Permission.CREATE_TASKS |
+    Permission.ASSIGN_TASKS |
+    Permission.VIEW_USERS,
+
+  // Client Representative - View-focused access with approval rights
+  CLIENT: 
+    Permission.VIEW_DASHBOARD |
+    Permission.VIEW_FINANCIAL_DATA |
+    Permission.VIEW_PROJECTS |
+    Permission.VIEW_PROJECT_SCOPE |
+    Permission.VIEW_CHANGE_ORDERS |
+    Permission.APPROVE_CHANGE_ORDERS |
+    Permission.VIEW_RFIS |
+    Permission.CREATE_RFIS |
+    Permission.VIEW_PUNCH_LIST |
+    Permission.VIEW_SHOP_DRAWINGS |
+    Permission.VIEW_DAILY_REPORTS |
+    Permission.VIEW_TASKS,
+
+  // Architect/Engineer - Design and technical oversight
+  ARCHITECT: 
+    Permission.VIEW_DASHBOARD |
+    Permission.VIEW_PROJECTS |
+    Permission.VIEW_PROJECT_SCOPE |
+    Permission.VIEW_CHANGE_ORDERS |
+    Permission.CREATE_CHANGE_ORDERS |
+    Permission.VIEW_RFIS |
+    Permission.CREATE_RFIS |
+    Permission.RESPOND_TO_RFIS |
+    Permission.VIEW_SHOP_DRAWINGS |
+    Permission.UPLOAD_SHOP_DRAWINGS |
+    Permission.REVIEW_SHOP_DRAWINGS |
+    Permission.VIEW_DAILY_REPORTS |
+    Permission.VIEW_TASKS,
+
+  // Safety Inspector - Safety-focused permissions
+  SAFETY_INSPECTOR: 
+    Permission.VIEW_DASHBOARD |
+    Permission.VIEW_PROJECTS |
+    Permission.VIEW_TASKS |
+    Permission.CREATE_DAILY_REPORTS |
+    Permission.VIEW_DAILY_REPORTS |
+    Permission.VIEW_PUNCH_LIST |
+    Permission.CREATE_PUNCH_ITEMS |
+    Permission.VIEW_SUBCONTRACTORS |
+    Permission.RATE_SUBCONTRACTORS,
+
+  // Subcontractor - Limited access to assigned work
+  SUBCONTRACTOR: 
+    Permission.VIEW_DASHBOARD |
+    Permission.VIEW_PROJECTS |
+    Permission.VIEW_TASKS |
+    Permission.CREATE_DAILY_REPORTS |
+    Permission.VIEW_DAILY_REPORTS |
+    Permission.VIEW_PUNCH_LIST |
+    Permission.COMPLETE_PUNCH_ITEMS |
+    Permission.VIEW_MATERIALS |
+    Permission.VIEW_SHOP_DRAWINGS,
+
+  // Administrator - Full system access
+  ADMIN: 
+    Permission.VIEW_DASHBOARD |
+    Permission.VIEW_FINANCIAL_DATA |
+    Permission.EDIT_DASHBOARD_CARDS |
+    Permission.VIEW_PROJECTS |
+    Permission.CREATE_PROJECTS |
+    Permission.EDIT_PROJECTS |
+    Permission.DELETE_PROJECTS |
+    Permission.VIEW_PROJECT_SCOPE |
+    Permission.EDIT_PROJECT_SCOPE |
+    Permission.VIEW_CHANGE_ORDERS |
+    Permission.CREATE_CHANGE_ORDERS |
+    Permission.APPROVE_CHANGE_ORDERS |
+    Permission.VIEW_RFIS |
+    Permission.CREATE_RFIS |
+    Permission.RESPOND_TO_RFIS |
+    Permission.VIEW_PUNCH_LIST |
+    Permission.CREATE_PUNCH_ITEMS |
+    Permission.COMPLETE_PUNCH_ITEMS |
+    Permission.VIEW_SHOP_DRAWINGS |
+    Permission.UPLOAD_SHOP_DRAWINGS |
+    Permission.REVIEW_SHOP_DRAWINGS |
+    Permission.VIEW_MATERIALS |
+    Permission.APPROVE_MATERIALS |
+    Permission.MANAGE_INVENTORY |
+    Permission.VIEW_SUBCONTRACTORS |
+    Permission.MANAGE_SUBCONTRACTORS |
+    Permission.RATE_SUBCONTRACTORS |
+    Permission.VIEW_DAILY_REPORTS |
+    Permission.CREATE_DAILY_REPORTS |
+    Permission.APPROVE_DAILY_REPORTS |
+    Permission.VIEW_TASKS |
+    Permission.CREATE_TASKS |
+    Permission.ASSIGN_TASKS |
+    Permission.VIEW_USERS |
+    Permission.CREATE_USERS |
+    Permission.EDIT_USERS |
+    Permission.DELETE_USERS |
+    Permission.VIEW_SYSTEM_LOGS |
+    Permission.MANAGE_SETTINGS |
+    Permission.BACKUP_RESTORE,
+
+  // Super Admin - All permissions
+  SUPER_ADMIN: 
+    Object.values(Permission).reduce((acc, permission) => acc | permission, 0)
+};
+
+export type Role = keyof typeof ROLE_PERMISSIONS;
+
+export interface User {
+  id: string;
+  name: string;
+  email: string;
+  role: Role;
+  permissions: number;
+  projectIds?: string[];
+  active: boolean;
+  createdAt: string;
+}
+
+// Permission checking functions
+export class PermissionChecker {
+  private userPermissions: number;
+
+  constructor(user: User) {
+    this.userPermissions = user.permissions;
+  }
+
+  // Check if user has a specific permission
+  hasPermission(permission: Permission): boolean {
+    return (this.userPermissions & permission) === permission;
+  }
+
+  // Check if user has any of the provided permissions
+  hasAnyPermission(...permissions: Permission[]): boolean {
+    return permissions.some(permission => this.hasPermission(permission));
+  }
+
+  // Check if user has all of the provided permissions
+  hasAllPermissions(...permissions: Permission[]): boolean {
+    return permissions.every(permission => this.hasPermission(permission));
+  }
+
+  // Get all permissions user has
+  getUserPermissions(): Permission[] {
+    const permissions: Permission[] = [];
+    Object.values(Permission).forEach(permission => {
+      if (typeof permission === 'number' && this.hasPermission(permission)) {
+        permissions.push(permission);
+      }
+    });
+    return permissions;
+  }
+
+  // Check if user can access a specific route/feature
+  canAccessRoute(route: string): boolean {
+    const routePermissions: Record<string, Permission[]> = {
+      '/dashboard': [Permission.VIEW_DASHBOARD],
+      '/dashboard/default': [Permission.VIEW_DASHBOARD],
+      '/dashboard/project-management': [Permission.VIEW_PROJECTS],
+      '/dashboard/project-scope': [Permission.VIEW_PROJECT_SCOPE],
+      '/dashboard/change-orders': [Permission.VIEW_CHANGE_ORDERS],
+      '/dashboard/pages/rfis': [Permission.VIEW_RFIS],
+      '/dashboard/apps/todo-list-app': [Permission.VIEW_PUNCH_LIST],
+      '/dashboard/file-manager': [Permission.VIEW_SHOP_DRAWINGS],
+      '/dashboard/logistics': [Permission.VIEW_MATERIALS],
+      '/dashboard/crm': [Permission.VIEW_SUBCONTRACTORS],
+      '/dashboard/daily-reports': [Permission.VIEW_DAILY_REPORTS],
+      '/dashboard/apps/kanban': [Permission.VIEW_TASKS],
+      '/dashboard/finance': [Permission.VIEW_FINANCIAL_DATA],
+    };
+
+    const requiredPermissions = routePermissions[route];
+    if (!requiredPermissions) return true; // No specific permissions required
+
+    return this.hasAnyPermission(...requiredPermissions);
+  }
+
+  // Check if user can perform an action on a specific feature
+  canPerformAction(feature: string, action: string): boolean {
+    const featureActionPermissions: Record<string, Record<string, Permission[]>> = {
+      'change-orders': {
+        'create': [Permission.CREATE_CHANGE_ORDERS],
+        'approve': [Permission.APPROVE_CHANGE_ORDERS],
+        'view-financial': [Permission.VIEW_FINANCIAL_DATA]
+      },
+      'rfis': {
+        'create': [Permission.CREATE_RFIS],
+        'respond': [Permission.RESPOND_TO_RFIS]
+      },
+      'punch-list': {
+        'create': [Permission.CREATE_PUNCH_ITEMS],
+        'complete': [Permission.COMPLETE_PUNCH_ITEMS]
+      },
+      'shop-drawings': {
+        'upload': [Permission.UPLOAD_SHOP_DRAWINGS],
+        'review': [Permission.REVIEW_SHOP_DRAWINGS]
+      },
+      'materials': {
+        'approve': [Permission.APPROVE_MATERIALS],
+        'manage-inventory': [Permission.MANAGE_INVENTORY]
+      },
+      'subcontractors': {
+        'manage': [Permission.MANAGE_SUBCONTRACTORS],
+        'rate': [Permission.RATE_SUBCONTRACTORS]
+      },
+      'daily-reports': {
+        'create': [Permission.CREATE_DAILY_REPORTS],
+        'approve': [Permission.APPROVE_DAILY_REPORTS]
+      },
+      'tasks': {
+        'create': [Permission.CREATE_TASKS],
+        'assign': [Permission.ASSIGN_TASKS]
+      },
+      'projects': {
+        'create': [Permission.CREATE_PROJECTS],
+        'edit': [Permission.EDIT_PROJECTS],
+        'delete': [Permission.DELETE_PROJECTS]
+      },
+      'dashboard': {
+        'view-financial': [Permission.VIEW_FINANCIAL_DATA],
+        'edit-cards': [Permission.EDIT_DASHBOARD_CARDS]
+      }
+    };
+
+    const requiredPermissions = featureActionPermissions[feature]?.[action];
+    if (!requiredPermissions) return false;
+
+    return this.hasAnyPermission(...requiredPermissions);
+  }
+}
+
+// Utility functions for role management
+export function createUser(
+  id: string,
+  name: string,
+  email: string,
+  role: Role,
+  projectIds?: string[]
+): User {
+  return {
+    id,
+    name,
+    email,
+    role,
+    permissions: ROLE_PERMISSIONS[role],
+    projectIds,
+    active: true,
+    createdAt: new Date().toISOString()
+  };
+}
+
+export function updateUserRole(user: User, newRole: Role): User {
+  return {
+    ...user,
+    role: newRole,
+    permissions: ROLE_PERMISSIONS[newRole]
+  };
+}
+
+export function addPermissionToUser(user: User, permission: Permission): User {
+  return {
+    ...user,
+    permissions: user.permissions | permission
+  };
+}
+
+export function removePermissionFromUser(user: User, permission: Permission): User {
+  return {
+    ...user,
+    permissions: user.permissions & ~permission
+  };
+}
+
+// Get human-readable permission names
+export function getPermissionName(permission: Permission): string {
+  const permissionNames: Record<Permission, string> = {
+    [Permission.VIEW_DASHBOARD]: 'View Dashboard',
+    [Permission.VIEW_FINANCIAL_DATA]: 'View Financial Data',
+    [Permission.EDIT_DASHBOARD_CARDS]: 'Edit Dashboard Cards',
+    [Permission.VIEW_PROJECTS]: 'View Projects',
+    [Permission.CREATE_PROJECTS]: 'Create Projects',
+    [Permission.EDIT_PROJECTS]: 'Edit Projects',
+    [Permission.DELETE_PROJECTS]: 'Delete Projects',
+    [Permission.VIEW_PROJECT_SCOPE]: 'View Project Scope',
+    [Permission.EDIT_PROJECT_SCOPE]: 'Edit Project Scope',
+    [Permission.VIEW_CHANGE_ORDERS]: 'View Change Orders',
+    [Permission.CREATE_CHANGE_ORDERS]: 'Create Change Orders',
+    [Permission.APPROVE_CHANGE_ORDERS]: 'Approve Change Orders',
+    [Permission.VIEW_RFIS]: 'View RFIs',
+    [Permission.CREATE_RFIS]: 'Create RFIs',
+    [Permission.RESPOND_TO_RFIS]: 'Respond to RFIs',
+    [Permission.VIEW_PUNCH_LIST]: 'View Punch List',
+    [Permission.CREATE_PUNCH_ITEMS]: 'Create Punch Items',
+    [Permission.COMPLETE_PUNCH_ITEMS]: 'Complete Punch Items',
+    [Permission.VIEW_SHOP_DRAWINGS]: 'View Shop Drawings',
+    [Permission.UPLOAD_SHOP_DRAWINGS]: 'Upload Shop Drawings',
+    [Permission.REVIEW_SHOP_DRAWINGS]: 'Review Shop Drawings',
+    [Permission.VIEW_MATERIALS]: 'View Materials',
+    [Permission.APPROVE_MATERIALS]: 'Approve Materials',
+    [Permission.MANAGE_INVENTORY]: 'Manage Inventory',
+    [Permission.VIEW_SUBCONTRACTORS]: 'View Subcontractors',
+    [Permission.MANAGE_SUBCONTRACTORS]: 'Manage Subcontractors',
+    [Permission.RATE_SUBCONTRACTORS]: 'Rate Subcontractors',
+    [Permission.VIEW_DAILY_REPORTS]: 'View Daily Reports',
+    [Permission.CREATE_DAILY_REPORTS]: 'Create Daily Reports',
+    [Permission.APPROVE_DAILY_REPORTS]: 'Approve Daily Reports',
+    [Permission.VIEW_TASKS]: 'View Tasks',
+    [Permission.CREATE_TASKS]: 'Create Tasks',
+    [Permission.ASSIGN_TASKS]: 'Assign Tasks',
+    [Permission.VIEW_USERS]: 'View Users',
+    [Permission.CREATE_USERS]: 'Create Users',
+    [Permission.EDIT_USERS]: 'Edit Users',
+    [Permission.DELETE_USERS]: 'Delete Users',
+    [Permission.VIEW_SYSTEM_LOGS]: 'View System Logs',
+    [Permission.MANAGE_SETTINGS]: 'Manage Settings',
+    [Permission.BACKUP_RESTORE]: 'Backup & Restore',
+    [Permission.SUPER_ADMIN]: 'Super Admin'
+  };
+
+  return permissionNames[permission] || 'Unknown Permission';
+}
+
+// Example usage and sample users
+export const sampleUsers: User[] = [
+  createUser('1', 'John Smith', 'john@company.com', 'PROJECT_MANAGER', ['proj-001', 'proj-002']),
+  createUser('2', 'Mike Torres', 'mike@company.com', 'FOREMAN', ['proj-001']),
+  createUser('3', 'Sarah Johnson', 'sarah@client.com', 'CLIENT', ['proj-001', 'proj-002']),
+  createUser('4', 'David Chen', 'david@architect.com', 'ARCHITECT', ['proj-001']),
+  createUser('5', 'Lisa Williams', 'lisa@safety.com', 'SAFETY_INSPECTOR'),
+  createUser('6', 'Carlos Rodriguez', 'carlos@subcontractor.com', 'SUBCONTRACTOR', ['proj-001']),
+  createUser('7', 'Admin User', 'admin@company.com', 'ADMIN'),
+  createUser('8', 'Bob Wilson', 'bob@company.com', 'FIELD_WORKER', ['proj-001']),
+];
+
+// Example usage:
+// const user = sampleUsers[0]; // Project Manager
+// const checker = new PermissionChecker(user);
+// console.log(checker.hasPermission(Permission.VIEW_CHANGE_ORDERS)); // true
+// console.log(checker.canAccessRoute('/dashboard/change-orders')); // true
+// console.log(checker.canPerformAction('change-orders', 'create')); // true
